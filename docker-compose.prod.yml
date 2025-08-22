@@ -1,0 +1,8 @@
+services:
+  backend:
+    build:
+      target: production
+    command: sh -c "npm run sequelize:migrate && npm run docker:prod"
+    ports:
+      - "${BIND_PORT}:${BIND_PORT}"
+

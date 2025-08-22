@@ -1,0 +1,12 @@
+services:
+  backend:
+    build:
+      target: development
+    command: npm run start
+    ports:
+      - "${BIND_PORT}:${BIND_PORT}"
+      # Debugging
+      - "9229:9229"
+    volumes:
+      - /app/node_modules
+      - .:/app

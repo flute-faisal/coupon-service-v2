@@ -1,0 +1,16 @@
+services:
+  backend:
+    build:
+      context: ./
+    restart: unless-stopped
+    container_name: ${PROJECT_NAME}-${NODE_ENV:-development}
+    expose:
+      - "${BIND_PORT:-5000}"
+    env_file:
+      - ./.env
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    external: true
